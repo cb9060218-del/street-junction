@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Street Junction — Digital Menu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <!-- Inline SVG logo (scales, no external file) -->
+        <div class="logo-wrap" aria-hidden="true">
+          <svg viewBox="0 0 100 100" class="logo-svg" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g" x1="0" x2="1">
+                <stop offset="0" stop-color="#ff6b35"/>
+                <stop offset="1" stop-color="#ffd15a"/>
+              </linearGradient>
+            </defs>
+            <rect rx="18" width="100" height="100" fill="url(#g)" />
+            <text x="50" y="58" font-family="Segoe UI, Arial" font-weight="700" text-anchor="middle" font-size="40" fill="#fff">SJ</text>
+          </svg>
+        </div>
+        <div class="title-wrap">
+          <h1 class="site-title">Street Junction</h1>
+          <p class="site-tag">Street Food · Fast Food · Snacks</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="cartButton" class="icon-btn" aria-label="Open cart">🛒 <span id="cartBadge" class="badge">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container main">
+    <div class="search-row">
+      <input id="searchInput" class="search" type="search" placeholder="Search menu — e.g. 'momos', 'maggi'">
+      <button id="clearSearch" class="small-btn">Clear</button>
+    </div>
+
+    <nav class="categories" id="categoryButtons" aria-label="Categories">
+      <!-- buttons are injected -->
+    </nav>
+
+    <main id="menuContainer" class="menu-container" aria-live="polite"></main>
+
+    <div id="noResults" class="no-results hidden">🔍 No items found. Try another search.</div>
+  </div>
+
+  <!-- CART MODAL -->
+  <div id="cartModal" class="cart-modal hidden" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="cart-panel">
+      <header class="cart-header">
+        <h2 id="cartTitle">Your Order</h2>
+        <button id="closeCart" class="close-btn" aria-label="Close cart">✕</button>
+      </header>
+
+      <div id="cartItems" class="cart-items"></div>
+
+      <div class="cart-form">
+        <label for="customerName">Customer name</label>
+        <input id="customerName" type="text" placeholder="Enter your name" autocomplete="name">
+
+        <div id="cartTotal" class="cart-total"></div>
+
+        <div class="cart-actions">
+          <button id="placeOrderBtn" class="primary-btn">Place Order</button>
+          <button id="clearCartBtn" class="ghost-btn">Clear</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>© Street Junction — Built by Thunder</small>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
